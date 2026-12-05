@@ -4,7 +4,7 @@
 
 using namespace std;
 
-int main() {
+/* int main() {
 	int N , tmp_num ;
 
 	cin >> N ;
@@ -60,4 +60,51 @@ int main() {
 
 
 	return 0;
+} */
+
+
+int main(){
+	int N , tmp_num , round = 0 ;
+
+	cin >> N ;
+
+	vector<int> send_to(N+1,0) , holding(N+1,0) , checked(N+1,0) , next_holding(N+1 , 0) ;
+
+	for(int i = 1 ; i <= N ; i++){
+		cin >> tmp_num ;
+
+		send_to[i] = tmp_num ;
+
+		holding[i] = i ;
+	}
+
+
+	while(1){
+
+		//cout << "Round " << round << "\n" ;
+
+		//loop everyone
+		for(int i = 1 ; i <= N ; i++){
+			if(round != 0 && (holding[i] == i)){
+				//cout << "Checked +1" << "\n" ;
+				checked[i] = 1 ;
+			}
+
+			next_holding[send_to[i]] = holding[i] ;
+		}
+
+		holding = next_holding ;
+
+		if(accumulate(checked.begin() , checked.end() , 0) == N){
+
+			break;
+		}
+
+		round += 1 ;
+
+	}
+
+	cout << round << "\n" ;
+
+	return 0 ;
 }
